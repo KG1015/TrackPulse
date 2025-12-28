@@ -1,0 +1,17 @@
+Check if the browser support geolocation or not.
+
+Set options for high accuracy, a 5-second timeout (yaani jo hamne coordinates bheje hai vo 5 sec ke liye hi rahenge uske baad naye coordinated milenge) and no caching yaani hamne kuch pehle se save nhi kr rakha hai, har baar jab data chahiye tb ham maangenge. 
+
+Use watchPosition to track the users location continiously. 
+
+Emit the latitude and longitude via a socket with "send-location" yaani ham log ek socket. emit set krenge jise ham send location naam denge. Log any errors to the console.
+
+Initialize a map centered at coordinate (0,0) with a zoom level of 15 using leaflet. Add OpenStreetMap tiles to the map yaani jo vo world map aayega vo yha se ayega!!
+
+Create an empty object markers.
+
+When receiving locaton data via socket, extract id, latitude, and longitude, and centre the map on the new coordinates. 
+
+If a marker for the id exists, update its position, otherwise, create a new marker at the given coordinates and add it to the map.
+
+When a user disconnects, remove their marler from the map and delete it from the markers object.
